@@ -10,6 +10,7 @@ export default [
     files: ['scripts/**', 'tools/**', 'tests/**', '*.config.js'],
     languageOptions: { globals: { ...globals.node } },
   },
+  { files: ['tests/app.test.js'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
   {
     rules: {
       'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
