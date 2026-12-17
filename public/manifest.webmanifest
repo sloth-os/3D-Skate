@@ -1,0 +1,23 @@
+{
+  "name": "3D Skate: Ice Skating Academy",
+  "short_name": "3D Skate",
+  "description": "Learn to skate in 3D. Lessons from the first glide to the Axel, with the physics, biomechanics and footwork shown live. Works offline.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111f",
+  "theme_color": "#0b1b33",
+  "lang": "en",
+  "categories": ["games", "education", "sports"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Academy", "short_name": "Academy", "description": "Lessons from first glide to Axel", "url": "./index.html?mode=academy", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Free skate", "short_name": "Free skate", "description": "Open ice with every control", "url": "./index.html?mode=free", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

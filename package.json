@@ -1,0 +1,28 @@
+{
+  "name": "3d-skate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D Skate: an interactive 3D ice skating practice game that teaches technique through physics, biomechanics, environment and footwork. Installable PWA, works offline.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-sw.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "icons": "node scripts/make-icons.mjs",
+    "check": "npm run lint && npm run test && npm run build && node scripts/verify-dist.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

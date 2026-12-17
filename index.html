@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>3D Skate: Ice Skating Academy</title>
+    <meta name="description" content="Learn to skate in 3D. Lessons from the first glide to the Axel, with the physics, biomechanics and footwork shown live. Installable, works offline." />
+    <meta name="theme-color" content="#0b1b33" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="3D Skate" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #07111f; color: #e8f3ff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; z-index: 50; background: radial-gradient(circle at 50% 35%, #123a6b, #07111f 70%); transition: opacity 0.5s; }
+      #boot.gone { opacity: 0; pointer-events: none; }
+      #boot h1 { font-size: clamp(28px, 6vw, 56px); margin: 0 0 8px; letter-spacing: 0.02em; }
+      #boot p { margin: 0; opacity: 0.75; }
+    </style>
+  </head>
+  <body>
+    <canvas id="view" aria-label="3D ice rink" tabindex="0"></canvas>
+    <div id="hud" hidden></div>
+    <div id="ui"></div>
+    <div id="boot" role="status">
+      <div>
+        <h1>3D Skate</h1>
+        <p id="boot-text">Flooding the ice...</p>
+      </div>
+    </div>
+    <noscript>
+      <div style="position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; z-index: 60; background: #07111f;">
+        3D Skate needs JavaScript to run the skating model and draw the rink.
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
