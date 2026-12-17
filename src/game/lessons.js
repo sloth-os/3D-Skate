@@ -286,7 +286,7 @@ export const LESSONS = [
     props: [-15, -9, -3, 3, 9, 15].map((x, i) => ({ type: 'cone', x, z: 0, side: i % 2 === 0 ? 1 : -1 })),
     brief: {
       technique: [
-        'Weave through the six cones. Pass each one on the side shown by its arrow: left of the first, right of the second, and so on.',
+        'Weave through the six cones. Pass each one on the side shown by the green arrow on the ice: right of the first, left of the second, and so on.',
         'Change edge early. Start leaning toward the next cone while you are still passing the last one. Rise a little between turns and sink into each new edge.',
       ],
       physics: [
