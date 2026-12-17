@@ -72,7 +72,7 @@ export const LESSONS = [
     ],
     stars: (c) => {
       const s = c.m.falls === 0 && c.t < 40 ? 3 : c.m.falls <= 1 ? 2 : 1;
-      return { stars: s, lines: [`Top speed ${kmh(c.m.topSpeed)} km/h`, `Falls ${c.m.falls}`] };
+      return { stars: s, lines: ['Under 40 s with no falls for 3 stars'] };
     },
     demo: () => [
       { say: 'Knees soft, weight over the middle of the blades.', max: 2.2, input: (sim, inp) => { inp.crouch = 0.6; } },
@@ -120,7 +120,7 @@ export const LESSONS = [
     stars: (c) => {
       const n = c.m.strokes;
       const s = n <= 10 ? 3 : n <= 14 ? 2 : 1;
-      return { stars: s, lines: [`${n} strokes to reach 22 km/h (10 or fewer for 3 stars)`, `Top speed ${kmh(c.m.topSpeed)} km/h`] };
+      return { stars: s, lines: [`${n} strokes to reach 22 km/h`, '10 strokes or fewer for 3 stars'] };
     },
     demo: () => [
       { say: 'Sink into the knees first.', max: 1, input: (sim, inp) => { inp.crouch = 0.85; } },

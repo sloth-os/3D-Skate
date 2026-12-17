@@ -19,7 +19,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
 });
 
 export function freshState() {
-  return { stars: {}, best: {}, settings: { ...DEFAULT_SETTINGS }, free: { best: 0 }, seenHelp: false };
+  return { stars: {}, best: {}, settings: { ...DEFAULT_SETTINGS }, free: { best: 0 }, seenHelp: false, offlineNoted: false };
 }
 
 export function loadState(storage = globalThis.localStorage) {
@@ -34,6 +34,7 @@ export function loadState(storage = globalThis.localStorage) {
         Object.assign(state.settings, data.settings);
         Object.assign(state.free, data.free);
         state.seenHelp = !!data.seenHelp;
+        state.offlineNoted = !!data.offlineNoted;
       }
     }
   } catch {

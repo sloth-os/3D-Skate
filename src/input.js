@@ -85,7 +85,10 @@ export class Input {
     }
     const tap = TAP[e.code];
     if (tap && down && !e.repeat) {
-      if (e.code !== 'Enter') e.preventDefault();
+      // A focused button or link answers Enter by itself. Acting here as well would press
+      // two buttons with one key: the one on this screen and the one on the next.
+      if (e.code === 'Enter' && t && (t.tagName === 'BUTTON' || t.tagName === 'A')) return;
+      e.preventDefault();
       this.onAction(tap);
     }
   }

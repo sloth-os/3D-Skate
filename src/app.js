@@ -149,7 +149,12 @@ export class App {
     if (ev === 'update') this.menus.toast('A new version is ready.', { label: 'Reload', run: () => this.pwa.applyUpdate(data) });
     else if (ev === 'offline-ready') {
       this.version = data?.version || '';
-      this.menus.toast('Saved on this device: 3D Skate now works offline.');
+      if (!this.state.offlineNoted) {
+        // Say it once, the first time. After that the chip on the title screen is enough.
+        this.menus.toast('Saved on this device: 3D Skate now works offline.');
+        this.state.offlineNoted = true;
+        this.save();
+      }
       if (this.mode === 'title') this.showTitle();
     } else if (ev === 'installable' || ev === 'installed') {
       if (this.mode === 'title') this.showTitle();

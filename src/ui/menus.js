@@ -23,6 +23,7 @@ export const CONTROLS = [
   ['V', 'Change camera.'],
   ['P · B · T', 'Show forces · muscles at work · blade tracings.'],
   ['L · M', 'Slow motion · Sound on or off.'],
+  ['I · N · H', 'Ice lab in free skate · Fresh ice · This list.'],
   ['Esc', 'Pause.'],
 ];
 
@@ -72,11 +73,13 @@ export class Menus {
     this.root.className = `screen-${name} ${cls}`;
     this.root.innerHTML = html;
     this.root.hidden = false;
+    document.body.dataset.screen = name;
     this.root.querySelector('[autofocus]')?.focus({ preventScroll: true });
   }
 
   hide() {
     this.screen = '';
+    delete document.body.dataset.screen;
     this.root.hidden = true;
     this.root.innerHTML = '';
   }
@@ -309,12 +312,12 @@ export class Menus {
       <circle cx="${(100 + Math.sin(theta) * 42).toFixed(1)}" cy="${(104 - Math.cos(theta) * 42).toFixed(1)}" r="4" fill="#fde047"/>
       <line x1="${(100 + Math.sin(theta) * 42).toFixed(1)}" y1="${(104 - Math.cos(theta) * 42).toFixed(1)}" x2="${(100 + Math.sin(theta) * 42).toFixed(1)}" y2="${(104 - Math.cos(theta) * 42 + 26).toFixed(1)}" stroke="#e5e7eb" stroke-width="2"/>
       <line x1="${(100 + Math.sin(theta) * 42).toFixed(1)}" y1="${(104 - Math.cos(theta) * 42).toFixed(1)}" x2="${(100 + Math.sin(theta) * 42 + 26 * Math.tan(theta)).toFixed(1)}" y2="${(104 - Math.cos(theta) * 42).toFixed(1)}" stroke="#f472b6" stroke-width="2"/>
-      <text x="104" y="40" fill="#9fb4cc" font-size="10">θ = ${deg.toFixed(0)}°</text>
+      <text x="94" y="36" text-anchor="end" fill="#9fb4cc" font-size="10">θ = ${deg.toFixed(0)}°</text>
       <text x="12" y="116" fill="#9fb4cc" font-size="9">ice</text>`;
     // 2 ice
     const e2 = { iceTempC: s.temp, roughness: 0, hollow: s.hollow };
     const mu = iceFriction(e2);
-    q('sci-ice').innerHTML = `Friction coefficient <b>μ = ${mu.toFixed(4)}</b>. Gliding from 20 km/h you would roll on for about <b>${Math.round((5.56 * 5.56) / (2 * mu * G))} m</b> if air did not slow you. This ice holds an edge up to <b>${(gripAngle(e2) / DEG).toFixed(0)}°</b> of lean.`;
+    q('sci-ice').innerHTML = `Friction coefficient <b>μ = ${mu.toFixed(4)}</b>. Gliding from 20 km/h you would glide on for about <b>${Math.round((5.56 * 5.56) / (2 * mu * G))} m</b> if air did not slow you. This ice holds an edge up to <b>${(gripAngle(e2) / DEG).toFixed(0)}°</b> of lean.`;
     // 3 spin
     const I = spinInertia(s.arms);
     const w = s.L / I;

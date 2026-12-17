@@ -131,8 +131,11 @@ export class CameraRig {
     const dz = target.z - z;
     const d = Math.hypot(dx, dz) || 1;
     const side = this.camera.aspect > 1.2 ? 0.26 * d : 0;
+    // On an upright phone the menu fills the lower half, so look below the skater to lift
+    // them into the clear upper half.
+    const drop = this.camera.aspect < 0.75 ? 0.34 * d : 0;
     // camera-left of the line to the skater
-    this._wantLook.set(target.x + (dz / d) * side, 1.0 + (target.y || 0) * 0.6, target.z - (dx / d) * side);
+    this._wantLook.set(target.x + (dz / d) * side, 1.0 + (target.y || 0) * 0.6 - drop, target.z - (dx / d) * side);
     const k = this._first ? 1 : 0.05;
     this._first = false;
     this.pos.lerp(this._want, k);

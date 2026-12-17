@@ -60,6 +60,21 @@ describe('the game, end to end', () => {
     renders = false;
   });
 
+  it('Enter presses one button, not two', () => {
+    // On a focused button the browser itself turns Enter into a click, so the game must
+    // leave that key alone. Otherwise the title would open the briefing and start the lesson.
+    const start = ui().querySelector('[autofocus]');
+    expect(start.dataset.act).toBe('lesson');
+    start.dispatchEvent(new window.KeyboardEvent('keydown', { code: 'Enter', key: 'Enter', bubbles: true }));
+    expect(app.mode).toBe('title');
+    // With nothing focused, Enter chooses the highlighted button.
+    tap('Enter');
+    expect(app.mode).toBe('brief');
+    ui().querySelector('[data-act="title"], [data-act="academy"]').click();
+    app.act('title');
+    expect(app.mode).toBe('title');
+  });
+
   it('lists 14 lessons with only the first open', () => {
     ui().querySelector('[data-act="academy"]').click();
     expect(app.mode).toBe('academy');
