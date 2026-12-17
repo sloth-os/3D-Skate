@@ -671,7 +671,7 @@ export class App {
     if (session) ov.update(actor.sim, actor.bio, actor.W, dt);
     const bounds = this.env.bounds;
     if (session) stage.cameraRig.update(actor.sim, dt, bounds, actor.bio.comHeight);
-    else stage.cameraRig.flyby(this.time, actor.sim, bounds);
+    else stage.cameraRig.flyby(this.time, actor.sim, bounds, this.mode !== 'title' && this.mode !== 'boot');
     this.cheer = Math.max(0, this.cheer - dt * 0.4);
     if (session && !this.paused) {
       this.sound.update(actor.sim, this.env.id === 'arena' ? 0.35 + this.cheer : 0);

@@ -108,7 +108,7 @@ export class CameraRig {
   }
 
   /** A slow sweep of the whole rink for menus. */
-  flyby(t, target, bounds) {
+  flyby(t, target, bounds, menuAtTop = false) {
     // Circle the skater from close by, low over the ice, looking a little to one side so
     // the skater sits right of centre, clear of the menu.
     const a = t * 0.1;
@@ -131,9 +131,9 @@ export class CameraRig {
     const dz = target.z - z;
     const d = Math.hypot(dx, dz) || 1;
     const side = this.camera.aspect > 1.2 ? 0.26 * d : 0;
-    // On an upright phone the menu fills the lower half, so look below the skater to lift
-    // them into the clear upper half.
-    const drop = this.camera.aspect < 0.75 ? 0.34 * d : 0;
+    // On an upright phone the title menu fills the lower half, so look below the skater to
+    // lift them into the clear upper half. Other menus hang from the top: look above instead.
+    const drop = this.camera.aspect < 0.75 ? (menuAtTop ? -0.3 : 0.34) * d : 0;
     // camera-left of the line to the skater
     this._wantLook.set(target.x + (dz / d) * side, 1.0 + (target.y || 0) * 0.6 - drop, target.z - (dx / d) * side);
     const k = this._first ? 1 : 0.05;
