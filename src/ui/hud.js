@@ -245,7 +245,7 @@ export class Hud {
     const g = Math.abs(sim.lateralAccel) / G;
     e.gforce.textContent = sim.mode === 'skate' ? `${g.toFixed(2)} g` : 'none';
     const code = sim.mode === 'air' ? 'in the air' : sim.mode === 'spin' ? 'spinning on one spot' : sim.mode === 'fall' ? 'down' : describeEdge(sim.edgeCode());
-    e.edge.textContent = code + (sim.slipping ? ' (skidding!)' : '');
+    e.edge.textContent = code + (sim.slipping ? ' (skidding!)' : sim.edgeHeld ? ' (at the limit)' : '');
     e.ice.textContent = `${env.iceTempC.toFixed(1)} °C · μ ${iceFriction(env).toFixed(4)} · holds ${(gripAngle(env) / DEG).toFixed(0)}°`;
     if (sim.mode === 'spin') {
       const sp = sim.spin;

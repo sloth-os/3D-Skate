@@ -74,6 +74,10 @@ export class SkaterSim {
     this.rotationDir = opts.rotationDir ?? 1;
     /** Auto "check out" of jumps: opens the arms at the right moment. */
     this.landingAssist = opts.landingAssist ?? true;
+    // Edge assist: a key is either down or up, so a held key would always ask for the deepest
+    // lean. With the assist on, the lean stops just inside what this ice can hold.
+    this.edgeAssist = opts.edgeAssist ?? true;
+    this.edgeHeld = false;
     this.env = { ...DEFAULT_ENV, ...(opts.env || {}) };
     this.events = [];
     this._seed = 12345;
@@ -258,6 +262,10 @@ export class SkaterSim {
     const leanLimit = Math.min(capKnee, Math.max(capSpeed, 3 * DEG));
     let leanTarget = clamp(input.steer || 0, -1, 1) * leanLimit;
     if (this.stop.hockey > 0.2) leanTarget *= 0.25;
+    const grip = gripAngle(env);
+    const safeLean = Math.max(grip - 2 * DEG, 10 * DEG);
+    this.edgeHeld = this.edgeAssist && Math.abs(leanTarget) > safeLean;
+    if (this.edgeHeld) leanTarget = Math.sign(leanTarget) * safeLean;
     const w = 7.5;
     this.leanVel += (w * w * (leanTarget - this.lean) - 2 * w * this.leanVel) * dt;
     this.lean += this.leanVel * dt;
@@ -271,7 +279,6 @@ export class SkaterSim {
     const aLat = this.v * yawRate;
 
     /* does the edge hold? */
-    const grip = gripAngle(env);
     this.gripMargin = grip - Math.abs(this.lean);
     const wasSlipping = this.slipping;
     this.slipping = this.gripMargin < 0;

@@ -5,6 +5,10 @@
 import { makeInput } from './sim/skater.js';
 import { approach, clamp } from './sim/physics.js';
 
+/** Knee bend (0..1) of the ready stance, and how long the key is held before sinking deeper. */
+export const READY_BEND = 0.66;
+export const DEEP_AFTER = 1.5;
+
 /** Held keys that map straight onto the skater. */
 const HOLD = {
   KeyW: 'push', ArrowUp: 'push',
@@ -49,6 +53,7 @@ export class Input {
     this.state = makeInput();
     this.steer = 0;
     this.crouch = 0;
+    this.crouchT = 0;
     this.enabled = true;
     this.used = { keyboard: false, touch: false, gamepad: false };
     this._onKeyDown = (e) => this._key(e, true);
@@ -187,8 +192,20 @@ export class Input {
     const analog = Math.abs(this.touchSteer) > 0.02 ? this.touchSteer : this.pad.steer;
     if (analog) target = clamp(target + analog, -1, 1);
     // Leaning in takes a moment; coming back up is a little quicker.
-    this.steer = approach(this.steer, target, (target === 0 ? 5 : 3.4) * dt);
-    this.crouch = approach(this.crouch, this.has('crouch') ? 1 : 0, (this.has('crouch') ? 3.2 : 4) * dt);
+    // Keys are on or off, so the lean is eased in. Coming back to upright, and above all
+    // rolling over to the other edge, is quicker than leaning in: it keeps a slalom snappy.
+    const reversing = target !== 0 && this.steer * target < 0;
+    this.steer = approach(this.steer, target, (reversing ? 8 : target === 0 ? 5 : 3.4) * dt);
+    // One key, two depths: holding the key bends the knees to the ready stance, and keeping
+    // it held sinks into a deep bend. A trigger or stick gives the depth directly.
+    if (this.has('crouch')) {
+      this.crouchT += dt;
+      const deep = this.crouchT > DEEP_AFTER;
+      this.crouch = approach(this.crouch, deep ? 1 : READY_BEND, (deep ? 0.9 : 3.2) * dt);
+    } else {
+      this.crouchT = 0;
+      this.crouch = approach(this.crouch, 0, 4 * dt);
+    }
     out.steer = this.steer;
     out.crouch = this.crouch;
     out.push = this.has('push');

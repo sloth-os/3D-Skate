@@ -109,14 +109,34 @@ export class CameraRig {
 
   /** A slow sweep of the whole rink for menus. */
   flyby(t, target, bounds) {
-    const R = bounds.type === 'rink' ? bounds.halfL + 4 : bounds.radius + 8;
-    const Rz = bounds.type === 'rink' ? bounds.halfW + 9 : bounds.radius + 8;
-    this._want.set(Math.sin(t * 0.07) * R, 9 + 2 * Math.sin(t * 0.11), Math.cos(t * 0.07) * Rz);
-    this._wantLook.set(target.x * 0.6, 1, target.z * 0.6);
-    const k = this._first ? 1 : 0.04;
+    // Circle the skater from close by, low over the ice, looking a little to one side so
+    // the skater sits right of centre, clear of the menu.
+    const a = t * 0.1;
+    const R = 9.5 + 2 * Math.sin(t * 0.13);
+    let x = target.x + Math.sin(a) * R;
+    let z = target.z + Math.cos(a) * R;
+    if (bounds.type === 'rink') {
+      x = Math.max(-bounds.halfL + 1.5, Math.min(bounds.halfL - 1.5, x));
+      z = Math.max(-bounds.halfW + 1.5, Math.min(bounds.halfW - 1.5, z));
+    } else {
+      const d = Math.hypot(x, z);
+      const max = bounds.radius - 1.5;
+      if (d > max) {
+        x *= max / d;
+        z *= max / d;
+      }
+    }
+    this._want.set(x, 2.6 + 0.8 * Math.sin(t * 0.17), z);
+    const dx = target.x - x;
+    const dz = target.z - z;
+    const d = Math.hypot(dx, dz) || 1;
+    const side = this.camera.aspect > 1.2 ? 0.26 * d : 0;
+    // camera-left of the line to the skater
+    this._wantLook.set(target.x + (dz / d) * side, 1.0 + (target.y || 0) * 0.6, target.z - (dx / d) * side);
+    const k = this._first ? 1 : 0.05;
     this._first = false;
     this.pos.lerp(this._want, k);
-    this.look.lerp(this._wantLook, k * 2);
+    this.look.lerp(this._wantLook, k * 2.4);
     this.camera.position.copy(this.pos);
     this.camera.lookAt(this.look);
     this._lens(1);

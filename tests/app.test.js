@@ -95,6 +95,18 @@ describe('the game, end to end', () => {
     expect(app.mode).toBe('play');
     run(0.2);
     expect(hud().querySelectorAll('.goals li').length).toBeGreaterThan(1);
+    // one key, two depths: the ready stance first, then a deep bend
+    key('keydown', 'KeyS');
+    run(1.4);
+    expect(app.player.sim.knee).toBeGreaterThan(0.5);
+    expect(app.player.sim.knee).toBeLessThan(0.86);
+    run(0.4);
+    expect(hud().querySelectorAll('.goals li.done').length).toBe(1);
+    run(2);
+    expect(app.player.sim.knee).toBeGreaterThan(0.9);
+    key('keyup', 'KeyS');
+    run(1);
+    expect(app.player.sim.knee).toBeLessThan(0.4);
     key('keydown', 'KeyW');
     run(4);
     key('keyup', 'KeyW');

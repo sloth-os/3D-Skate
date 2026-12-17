@@ -153,13 +153,15 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent);
 .centre { display: grid; gap: 6px; justify-items: center; align-self: end; text-align: center; }
 .caption, .tip { max-width: 560px; padding: 8px 14px; border-radius: 12px; background: rgba(8, 20, 38, 0.86); border: 1px solid var(--line); line-height: 1.4; opacity: 0; transition: opacity 0.3s; font-size: 0.98rem; }
 .caption.on, .tip.on { opacity: 1; }
+.caption:not(.on), .tip:not(.on) { visibility: hidden; position: absolute; }
 .tip { border-color: rgba(251, 191, 36, 0.7); color: #fef3c7; }
 .tip::before { content: "Coach: "; font-weight: 700; color: var(--accent-2); }
 .meter { display: grid; grid-template-columns: auto 160px auto; gap: 10px; align-items: center; background: rgba(8, 20, 38, 0.86); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-weight: 600; }
 .meter .bar { height: 8px; }
 .meter .bar i { background: linear-gradient(90deg, #38bdf8, #fbbf24); transition: none; }
 .meter .bar em { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; }
-.keys { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; color: var(--muted); font-size: 0.78rem; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; color: #d5e4f5; font-size: 0.8rem; background: rgba(8, 20, 38, 0.72); border: 1px solid var(--line); border-radius: 99px; padding: 5px 14px; }
+.keys:empty { display: none; }
 .keys span { display: inline-flex; gap: 5px; align-items: center; }
 .body-grid { display: grid; grid-template-columns: 26px 26px 1fr; gap: 8px; align-items: end; }
 .vbar { position: relative; height: 96px; width: 16px; margin: 0 auto 14px; border-radius: 8px; background: rgba(255, 255, 255, 0.12); display: flex; align-items: flex-end; }

@@ -82,7 +82,7 @@ export class App {
 
   _makeActors() {
     const s = this.state.settings;
-    const opts = { env: this.env, mass: s.mass, height: s.height, rotationDir: s.rotationDir, landingAssist: s.landingAssist };
+    const opts = { env: this.env, mass: s.mass, height: s.height, rotationDir: s.rotationDir, landingAssist: s.landingAssist, edgeAssist: s.edgeAssist };
     this.player = new Actor(this.stage, this.stage.player, 'p', opts);
     this.coach = new Actor(this.stage, this.stage.coach, 'c', { env: this.env });
     this.player.sim.env = this.env;
@@ -486,6 +486,7 @@ export class App {
     else if (key === 'volume') this.sound.setVolume(value);
     else if (key === 'rotationDir') this.player.sim.rotationDir = value;
     else if (key === 'landingAssist') this.player.sim.landingAssist = value;
+    else if (key === 'edgeAssist') this.player.sim.edgeAssist = value;
     else if (key === 'world' && this.mode === 'free') {
       this.save();
       this.startFree();

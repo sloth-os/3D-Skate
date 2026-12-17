@@ -44,8 +44,8 @@ export const LESSONS = [
     brief: {
       technique: [
         'Stand with your feet under your hips, knees soft, arms out in front and to the side at about hip height.',
-        'Hold S to bend your knees until the meter sits in the green "ready" zone. Then hold W to push: each stroke is one leg pushing sideways while you glide on the other.',
-        'Let go of everything and glide on two feet. Finish with a dip: glide in a deep knee bend, back straight, arms forward.',
+        'Hold S to bend your knees: the knee meter rises into the green "ready" zone. Keep S held and you sink further into a deep bend. Then hold W to push: each stroke is one leg pushing sideways while you glide on the other.',
+        'Let go of everything and glide on two feet. Finish with a dip: keep S held until you sink all the way down, back straight, arms forward.',
       ],
       physics: [
         'Ice is slippery along the blade and grippy across it. A blade glides forward almost freely, with a friction coefficient near 0.005, and refuses to slide sideways because its edge bites into the ice.',
@@ -61,7 +61,7 @@ export const LESSONS = [
       ],
     },
     goals: (g) => [
-      g.hold('Bend your knees into the ready zone and hold it', (c) => c.sim.knee >= 0.5 && c.sim.knee <= 0.86, 1.2),
+      g.hold('Bend your knees into the ready zone and hold it', (c) => c.sim.knee >= 0.5 && c.sim.knee <= 0.86, 1),
       g.count('Push off with four strokes', 'stroke', (e) => e.completion >= 0.6, 4),
       g.travel('Glide 8 m on two feet without pushing', (c) => !c.input.push && c.sim.glideFoot === 'both' && c.sim.v > 0.8 && c.sim.mode === 'skate', 8),
       g.hold('Dip: glide in a deep knee bend', (c) => c.sim.knee > 0.88 && c.sim.v > 0.8, 1.2),
@@ -288,6 +288,7 @@ export const LESSONS = [
       technique: [
         'Weave through the six cones. Pass each one on the side shown by the green arrow on the ice: right of the first, left of the second, and so on.',
         'Change edge early. Start leaning toward the next cone while you are still passing the last one. Rise a little between turns and sink into each new edge.',
+        'On a keyboard, tap rather than hold, and swap keys as you draw level with each cone. An easy jogging pace is plenty to start with.',
       ],
       physics: [
         'Each curve needs its own lean, so a slalom is a rhythm of falling from one side to the other. Your centre of mass travels a much straighter path than your skates.',

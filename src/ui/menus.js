@@ -13,7 +13,7 @@ import { totalStars } from '../storage.js';
 export const CONTROLS = [
   ['A / D or ← / →', 'Lean left or right. The lean is the turn: the deeper you lean, the tighter the curve.'],
   ['W or ↑ (hold)', 'Push. Strokes when you skate forward, C-cuts backward, crossovers while you lean.'],
-  ['S or ↓ (hold)', 'Bend your knees. Lower is steadier, stronger and softer on landings.'],
+  ['S or ↓ (hold)', 'Bend your knees to the ready stance. Keep holding to sink into a deep bend. Lower is steadier, stronger and softer on landings.'],
   ['Space (hold, release)', 'Jump. Hold to sink into the knee, release to spring. Hold W at take-off for a toe-pick jump.'],
   ['Shift (hold)', 'Tuck arms and free leg in: faster rotation in the air and in spins.'],
   ['R', 'Start or leave a spin. In a spin: S sits, W makes a camel.'],
@@ -343,6 +343,7 @@ export class Menus {
           <h3>Skater</h3>
           <label>Rotation direction<select data-set="rotationDir" data-num="1">${opt(1, 'Counter-clockwise (most skaters)', s.rotationDir)}${opt(-1, 'Clockwise', s.rotationDir)}</select></label>
           <label class="check"><input type="checkbox" data-set="landingAssist" ${s.landingAssist ? 'checked' : ''}> Landing assist: open the arms at the right moment in jumps</label>
+          <label class="check"><input type="checkbox" data-set="edgeAssist" ${s.edgeAssist ? 'checked' : ''}> Edge assist: stop leaning just before the edge lets go. Switch it off to find the limit of the ice yourself.</label>
           <label>Height <output>${s.height} m</output><input type="range" min="1.2" max="2" step="0.01" value="${s.height}" data-set="height" data-fmt="# m"></label>
           <label>Mass <output>${s.mass} kg</output><input type="range" min="30" max="110" step="1" value="${s.mass}" data-set="mass" data-fmt="# kg"></label>
           <label class="check"><input type="checkbox" data-set="unlockAll" ${s.unlockAll ? 'checked' : ''}> Open every lesson</label>

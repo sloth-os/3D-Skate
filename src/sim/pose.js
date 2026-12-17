@@ -283,7 +283,9 @@ export function poseTargets(sim, sk) {
   }
 
   /* ---- skating ---- */
-  let pelY = sk.ankleH + leg * (1 - 0.36 * k) - 0.012;
+  // Hip height from the knee bend. The curve is steep at the deep end because a leg
+  // shortens slowly at first: 25 degrees of knee bend lowers the hips by only 2%.
+  let pelY = sk.ankleH + leg * (1 - 0.36 * Math.pow(k, 2.2)) - 0.012;
   let pelZ = (fwd > 0 ? -0.02 - 0.17 * k : -0.02 - 0.1 * k);
   let pelX = 0;
   c.trunkPitch = (fwd > 0 ? 6 + 46 * k : 5 + 30 * k) * DEG;
@@ -590,11 +592,25 @@ export class PoseSolver {
       const ground = -(p[0] * up[0] + p[2] * up[2]) / Math.max(0.3, up[1]);
       return [p[0], ground + p[1], p[2]];
     };
-    const soleL = foot(c.footL);
-    const soleR = foot(c.footR);
 
-    const legSide = (hip, sole, yaw, pitch, pole, names) => {
-      const ankleTarget = add(sole, [0, sk.ankleH, 0]);
+    const reach = (sk.thigh + sk.shank) * 0.998;
+    const legSide = (hip, target, yaw, pitch, pole, names) => {
+      let sole = foot(target);
+      let ankleTarget = add(sole, [0, sk.ankleH, 0]);
+      if (target[1] < 0.02 && len(sub(ankleTarget, hip)) > reach) {
+        // A blade on the ice stays on the ice: a leg that cannot reach its mark slides in
+        // toward the hip instead of lifting. Straighter knees give a shorter stride.
+        let lo = 0;
+        let hi = 1;
+        for (let i = 0; i < 10; i++) {
+          const m = (lo + hi) / 2;
+          const p = [hip[0] + (target[0] - hip[0]) * m, target[1], hip[2] + (target[2] - hip[2]) * m];
+          if (len(sub(add(foot(p), [0, sk.ankleH, 0]), hip)) > reach) hi = m;
+          else lo = m;
+        }
+        sole = foot([hip[0] + (target[0] - hip[0]) * lo, target[1], hip[2] + (target[2] - hip[2]) * lo]);
+        ankleTarget = add(sole, [0, sk.ankleH, 0]);
+      }
       const { mid, end } = solveTwoBone(hip, ankleTarget, sk.thigh, sk.shank, pole);
       const ankle = end;
       const base = sub(ankle, [0, sk.ankleH, 0]);
@@ -616,8 +632,8 @@ export class PoseSolver {
       J[names[3]] = heel;
       J[names[4]] = toe;
     };
-    legSide(hipL, soleL, c.footLYaw, c.footLPitch, c.kneeL, ['hipL', 'kneeL', 'ankleL', 'heelL', 'toeL']);
-    legSide(hipR, soleR, c.footRYaw, c.footRPitch, c.kneeR, ['hipR', 'kneeR', 'ankleR', 'heelR', 'toeR']);
+    legSide(hipL, c.footL, c.footLYaw, c.footLPitch, c.kneeL, ['hipL', 'kneeL', 'ankleL', 'heelL', 'toeL']);
+    legSide(hipR, c.footR, c.footRYaw, c.footRPitch, c.kneeR, ['hipR', 'kneeR', 'ankleR', 'heelR', 'toeR']);
     this.grounded.L = c.liftL < 0.5;
     this.grounded.R = c.liftR < 0.5;
 

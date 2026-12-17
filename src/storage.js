@@ -7,6 +7,7 @@ const KEY = '3d-skate:v1';
 export const DEFAULT_SETTINGS = Object.freeze({
   rotationDir: 1, // +1 counter-clockwise (most skaters), -1 clockwise
   landingAssist: true,
+  edgeAssist: true,
   units: 'metric', // 'metric' | 'imperial'
   quality: 'medium',
   sound: true,

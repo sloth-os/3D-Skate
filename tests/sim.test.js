@@ -120,8 +120,30 @@ describe('edges', () => {
     expect(sim.edgeCode()).toBe('LFI');
   });
 
+  it('edge assist holds the lean just inside the grip of the ice', () => {
+    const env = { iceTempC: -0.3, roughness: 0.8, hollow: 'shallow', bounds: { type: 'pond', radius: 5000 } };
+    const sim = new SkaterSim({ env });
+    cruise(sim, 9, { x: 0 });
+    const ev = run(sim, 4, (inp) => {
+      inp.steer = 1;
+      inp.crouch = 1;
+    });
+    expect(ev.some((e) => e.type === 'slip' || e.type === 'fall')).toBe(false);
+    expect(sim.edgeHeld).toBe(true);
+    expect(sim.gripMargin / DEG).toBeGreaterThan(1.5);
+    expect(sim.gripMargin / DEG).toBeLessThan(3);
+    // Softer, rougher ice holds less lean, so the same key press now draws a wider curve.
+    const good = new SkaterSim();
+    cruise(good, 9, { x: 0 });
+    run(good, 4, (inp) => {
+      inp.steer = 1;
+      inp.crouch = 1;
+    });
+    expect(Math.abs(good.lean)).toBeGreaterThan(Math.abs(sim.lean) + 5 * DEG);
+  });
+
   it('leaning past the grip of soft, wet ice slips and falls', () => {
-    const sim = new SkaterSim({ env: { iceTempC: -0.3, roughness: 0.8, hollow: 'shallow', bounds: { type: 'pond', radius: 5000 } } });
+    const sim = new SkaterSim({ edgeAssist: false, env: { iceTempC: -0.3, roughness: 0.8, hollow: 'shallow', bounds: { type: 'pond', radius: 5000 } } });
     cruise(sim, 9, { x: 0 });
     const ev = run(sim, 4, (inp) => {
       inp.steer = 1;
